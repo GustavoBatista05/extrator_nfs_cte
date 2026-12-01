@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extrator de NF-es de CT-e (XML)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Extrator de Notas Fiscais (CT-e XML)</h1>
+      <p>Selecione a pasta com os arquivos XML de CT-e para extrair os números das NF-es sem repetição e em blocos.</p>
+    </header>
+
+    <section class="control-panel">
+      <div class="upload-buttons">
+        <label class="btn btn-primary" for="folderInput">
+          📁 Selecionar Pasta de XMLs
+        </label>
+        <input type="file" id="folderInput" webkitdirectory directory multiple />
+
+        <label class="btn btn-secondary" for="filesInput">
+          📄 Selecionar Arquivos Avulsos
+        </label>
+        <input type="file" id="filesInput" accept=".xml" multiple />
+      </div>
+
+      <div class="block-config">
+        <label for="blockSizeInput">Notas por bloco:</label>
+        <input type="number" id="blockSizeInput" value="50" min="1" max="1000" />
+      </div>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      Nenhum arquivo carregado ainda. Clique em <strong>"Selecionar Pasta de XMLs"</strong> acima e escolha a pasta desejada.
+    </div>
+
+    <main id="resultsSection" class="hidden">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="label">CT-es Processados</div>
+          <div class="value" id="statFiles">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Total Geral (c/ Repetições)</div>
+          <div class="value" id="statTotalRaw">0</div>
+        </div>
+        <div class="stat-card highlight">
+          <div class="label">NFs Únicas Extraídas</div>
+          <div class="value" id="statUnique">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Blocos Copiados</div>
+          <div class="value" id="statBlocks">0 / 0</div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <h2>Blocos Gerados</h2>
+        <button id="downloadTxtBtn" class="btn btn-secondary btn-sm">
+          ⬇️ Baixar notas_extraidas.txt
+        </button>
+      </div>
+
+      <section id="blocksContainer" class="blocks-container"></section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
